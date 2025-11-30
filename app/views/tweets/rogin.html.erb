@@ -1,0 +1,17 @@
+<%= stylesheet_link_tag 'rogin', :media => "all" %>
+
+<div class="box1">
+      <video autoplay="autoplay" loop="loop" muted="muted" class="video-content" 			
+      src="/videos/background-video.mp4"></video>
+    <div class="box2">
+           <h1>EntryNote<h1>
+             <div class="sinki">
+              <ul>
+               <%= link_to "ログイン", new_user_session_path %>
+                <br>
+                <br>
+               <%= link_to "新規登録", new_user_registration_path %>
+              </ul>
+             </div>
+    </div>
+</div>

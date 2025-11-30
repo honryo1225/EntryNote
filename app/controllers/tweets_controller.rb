@@ -1,26 +1,29 @@
 class TweetsController < ApplicationController
+  before_action :authenticate_user!, only: [:new, :create]
 
- before_action :authenticate_user!, only: [:new, :create]
-
-def index
-    @tweet= Tweet.all
+  def index
     @tags = Tag.all
-    @rank_tweets = Tweet.all.sort {|a,b| b.liked_users.count <=> a.liked_users.count}.take(5)
 
-    @tweet = @tweet.where("kigyoumei LIKE ? ",'%' + params[:search] + '%') if params[:search].present?
-    
-    if params[:tag_ids].present?
-      tweet_ids = []
-      params[:tag_ids].each do |key, value| 
-        if value == "1"
-          Tag.find_by(name: key).tweets.each do |p| 
-            tweet_ids << p.id
-          end
-        end 
-      end
-    tweet_ids = tweet_ids.uniq
-    @tweet = @tweet.where(id: tweet_ids) if tweet_ids.present?
+    # 🔍 まず全件取得
+    @tweet = Tweet.all
+
+    # 🔍 企業名検索
+    if params[:search].present?
+      @tweet = @tweet.where("kigyoumei LIKE ?", "%#{params[:search]}%")
     end
+
+    # 🏷 タグ検索（複数チェック対応・正しい書き方）
+    if params[:tag_ids].present?
+      @tweet = @tweet.joins(:tags)
+                     .where(tags: { id: params[:tag_ids] })
+                     .distinct
+    end
+
+    # ⭐ ランキング（いいね数）
+    @rank_tweets = @tweet
+                     .sort_by { |t| t.likes.count }
+                     .reverse
+                     .take(5)
   end
 
   def new
@@ -29,50 +32,47 @@ def index
 
   def create
     tweet = Tweet.new(tweet_params)
-    
-    tweet.user_id = current_user.id
+    tweet.user = current_user
 
     if tweet.save
-      redirect_to :action => "index"
+      redirect_to tweets_path
     else
-      redirect_to :action => "new"
+      render :new
     end
   end
 
   def destroy
     tweet = Tweet.find(params[:id])
     tweet.destroy
-    redirect_to action: :index
+    redirect_to tweets_path
   end
 
   def show
     @tweet = Tweet.find(params[:id])
     @comments = @tweet.comments
     @comment = Comment.new
-    
   end
 
   def edit
     @tweet = Tweet.find(params[:id])
   end
 
- 
-
-    
   def update
     tweet = Tweet.find(params[:id])
     if tweet.update(tweet_params)
-      redirect_to :action => "show", :id => tweet.id
+      redirect_to tweet_path(tweet)
     else
-      redirect_to :action => "new"
+      render :edit
     end
   end
 
+  def rogin
+    render layout: nil
+  end
+
   private
+
   def tweet_params
     params.require(:tweet).permit(:kigyoumei, :start_time, :mypage_url, :image, tag_ids: [])
-  end    
-
+  end
 end
-
-

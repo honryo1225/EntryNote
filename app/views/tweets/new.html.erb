@@ -1,47 +1,42 @@
+<div class="form-container">
+  <h2>New post</h2>
 
-<h3> 新規企業 </h3> 
-<%= form_for @tweet do |f| %>
-    <div class = "field" >
-    <%= f.label :企業名 %>
-    <%= f.text_field :kigyoumei, :size => 30 %>
+  <%= form_for @tweet do |f| %>
+    <div class = "f" >
+      <%= f.label :企業名 %>
+      <%= f.text_field :kigyoumei, class: "form-input4", placeholder: "企業名を入力" %>
     </div>
-
-    <div class='form-group'>
-        <%= f.collection_check_boxes(:tag_ids, Tag.all, :id, :name) do |tag| %>
-            <div class='form-check'>
-                <%= tag.label class: 'form-check-label' do %>
-                    <%= tag.check_box class: 'form-check-input' %>
-                    <%= tag.text %>
-                <% end %>
-            </div>
-        <% end %>
-    </div>
-
-
-    <div class = "field" >
-    <%= f.label :締切日 %>
-    <%= f.datetime_field :start_time, { discard: true} %>
-    </div>
-
-
-
-    <div class = "field" >
-    <%= f.label :マイページURL %>
-    <%= f.text_area :mypage_url, :size => 30 %>
+    <div class='tag-group'>
+      <%= f.collection_check_boxes(:tag_ids, Tag.all, :id, :name) do |tag| %>
+        <div class='form-check'>
+          <%= tag.label class: 'form-check-label' do %>
+            <%= tag.check_box class: 'form-check-input' %>
+            <%= tag.text %>
+          <% end %>
+        </div>
+      <% end %>
     </div>
 
     <div class="field">
-       <%= f.label :image %>
-       <%= f.file_field :image %>
+      <%= f.label :締切日, class: "form-label" %>
+      <%= f.datetime_field :start_time, class: "form-input" %>
     </div>
 
-    <%= f.submit "投稿する" %>
-<% end %>
+    <div class="field">
+      <%= f.label :マイページURL, class: "form-label" %>
+      <%= f.text_area :mypage_url, class: "form-textarea", placeholder: "https://〜"  %>
+    </div>
 
+    <div class="field">
+      <%= f.label :image, class: "form-label" %>
+      <%= f.file_field :image, class: "form-file" %>
+    </div>
 
-
-<%= link_to "一覧に戻る", tweets_path %>
-
+    <div class="actions">
+     <%= button_tag "投稿する", type: "submit", class: "btn-border" %>
+    </div>
+  <% end %>
+</div>
 
 
    

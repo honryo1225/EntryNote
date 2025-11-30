@@ -19,24 +19,126 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
+<body>
 
  <header>
-  <h1>EntryNote</h1>
-  <div class="header-list">
-   <ul>
-    <% if user_signed_in? %>
-     <li><%= button_to 'ログアウト', destroy_user_session_path, method: :delete %></li>
-    <% else %>
-     <li><%= link_to "新規登録", new_user_registration_path %></li>
-     <li><%= link_to "ログイン", new_user_session_path %></li>
-    <% end %>
-   </ul>
+
+  <div class="atama">
+   <h1>EntryNote</h1>
   </div>
- </header>
+
+    <div class="header-list">
+      <ul>
+       <% if user_signed_in? %>
+     <li>
+      <%= button_to destroy_user_session_path, method: :delete,
+        form: { class: "logout-form" } do %>
+         <button class="logout-btn">Log out</button>
+         <% end %>
+     </li>
+
+         <% else %>
+           <li><%= link_to "新規登録", new_user_registration_path %></li>
+           <li><%= link_to "Log in", new_user_session_path %></li>
+       <% end %>
+
+  <% if user_signed_in?  %>
+        
+<!-- 🔍 検索アイコン -->
+<div id="search-icon">
+  <i class="fa-solid fa-magnifying-glass"></i>
+</div>
+
+<!-- 🔽 検索パネル -->
+<div id="search-box" class="search-box">
+  <span id="close-search">✕</span>
+
+  <h3>検索</h3>
+
+  <%= form_tag tweets_path, method: :get do %>
+
+    <%= text_field_tag :search, params[:search], placeholder: "企業名を入力..." %>
+
+    <p style="font-weight:600;margin:6px 0 6px;">タグ検索</p>
+
+    <ul class="tag-list">
+      <% Tag.all.each do |t| %>
+        <li>
+          <%= check_box_tag "tag_ids[]", t.id %> <%= t.name %>
+        </li>
+      <% end %>
+    </ul>
+
+    <%= submit_tag '検索する', class: "search-btn" %>
+
+  <% end %>
+
+</div>
+
+      </ul>
+    </div>
+    
+        <div class="hamburger-menu">
+           <input type="checkbox" id="menu-btn-check">
+           <label for="menu-btn-check" class="menu-btn"><span></span></label>
+            <div class="menu-content">
+             <ul>
+                <li>                    
+                    <%= link_to "Top", tweets_path %>
+                </li>
+                  <% if current_user.present? %>
+                    <li><%= link_to "My page", user_path(current_user.id) %></li>
+                  <% else %>
+                    <li><%= link_to "Log in", new_user_session_path %></li>
+                  <% end %>
+                <li>
+                    <%= link_to "About", tweets_about_path %>
+                </li>
+                <li>
+                   <%= link_to "New post", new_tweet_path %>
+                </li>
+                <li>
+                   <%= button_to destroy_user_session_path, method: :delete, form: { class: "logout-form" } do %> 
+                     <button class="logout-btn">Log out</button>
+                   <% end %>
+                </li>
+
+             </ul>
+            </div>
+         </div>
+      <% end %>
+  </header>
+
+  
+
  <main>
   <%= yield %>
  </main>
+
+<script>
+document.addEventListener("turbo:load", () => {
+  const icon  = document.getElementById("search-icon");
+  const box   = document.getElementById("search-box");
+  const close = document.getElementById("close-search");
+
+  if (!icon || !box) return;
+
+  icon.addEventListener("click", () => {
+    box.style.display = "block";
+  });
+
+  close.addEventListener("click", () => {
+    box.style.display = "none";
+  });
+
+  // 外クリックで閉じる
+  document.addEventListener("click", (e) => {
+    if (!box.contains(e.target) && !icon.contains(e.target)) {
+      box.style.display = "none";
+    }
+  });
+});
+</script>
 
 </body>
 

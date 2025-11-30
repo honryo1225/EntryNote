@@ -1,0 +1,204 @@
+.form-container {
+  width: 800px;
+  margin: 60px auto 100px;
+  background: #ffffff;
+  border: 1px solid #dfe9f5;
+  border-radius: 16px;
+  padding: 56px 64px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+  font-family: "Noto Serif JP";
+  font-weight: 500;
+  transform: scale(0.9);
+  
+}
+
+.form-container h2 {
+  font-size: 40px;
+  font-weight: 600;
+  color: #1a1a1a;
+  text-align: center;
+  letter-spacing: 1px;
+  margin-bottom: 48px;
+  background: linear-gradient(transparent 50%, #cfe5ff8f 70%);
+  display: inline-block;
+  padding-bottom: 6px;
+  
+}
+
+.f{
+  font-size: 27px;
+  font-weight: 500;
+}
+
+.form-input4{
+    width: 600px;
+  padding: 10px 12px;
+  border: 1px solid #cbd7e7;
+  border-radius: 6px;
+  font-size: 15px;
+  background: #f8fbff;
+  transition: all 0.25s ease;
+  font-family: inherit;
+  display: block !important;
+}
+
+
+.field {
+  margin-bottom: 28px;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.form-label {
+  display: block;
+  font-size: 27px;
+  color: #2e2e2e;
+  font-weight: 500;
+  margin-bottom: 6px;
+  letter-spacing: 0.4px;
+ 
+}
+
+
+.form-input{
+     width: 600px;
+  padding: 10px 12px;
+  border: 1px solid #cbd7e7;
+  border-radius: 6px;
+  font-size: 15px;
+  background: #f8fbff;
+  transition: all 0.25s ease;
+  font-family: inherit;
+
+}
+
+.form-textarea,
+.form-file {
+  width: 600px;
+  padding: 10px 12px;
+  border: 1px solid #cbd7e7;
+  border-radius: 6px;
+  font-size: 15px;
+  background: #f8fbff;
+  transition: all 0.25s ease;
+  font-family: inherit;
+  
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: #5d9ce6;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px #cfe5ff66;
+}
+
+.form-textarea {
+  height: 30px;
+  width:  87%;
+  resize: none;
+}
+
+.form-file{
+  height: 30px;
+  width:  87%;
+  resize: none;
+}
+/* セレクタを a.btn-border から .btn-border に変更 */
+.btn-border {
+  /* ボタン特有のデフォルトスタイルをリセット */
+  /*  */
+  appearance: none; /* ベンダープレフィックスが必要な場合もあります */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  border: none;
+  background: transparent;
+
+  /* 既存のスタイル */
+  position: relative;
+  display: inline-block;
+  padding: 10px 40px;
+  border: 2px solid #5A8FD8; /* 深めのブルーで知的に */
+  color: #5A8FD8;
+  /* background: #fff; <- :beforeとホバーで背景を制御するため、通常は不要か、初期値として残す */
+  background: #fff;
+  font-weight: 500;
+  text-decoration: none; /* リンクではないが念のため */
+  letter-spacing: 0.05em;
+  border-radius: 6px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  cursor: pointer; /* マウスカーソルを指の形にする */
+}
+
+/* 擬似要素はそのまま */
+.btn-border:before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 15px;
+  height: 100%;
+  content: '';
+  background: #5A8FD8;
+  border-radius: 0 50% 50% 0;
+  transition: all 0.3s ease;
+  transform: translateX(0);
+}
+
+/* ホバースタイルはそのまま */
+.btn-border:hover {
+  color: #fff;
+  background: #5A8FD8;
+}
+
+/* ホバー時の擬似要素もそのまま */
+.btn-border:hover:before {
+  font-family: 'Font Awesome 5 Free';
+  font-weight: 900;
+  line-height: 30px;
+  width: 26px;
+  height: 30px;
+  content: '\f061'; /* →アイコン */
+  /* transform: translateX(450%) translateY(.5rem); のパーセンテージはボタンの幅によって調整が必要かもしれません */
+  transform: translateX(450%) translateY(.5rem); 
+  background: #fff;
+  color: #5A8FD8;
+  border-radius: 50%;
+}
+
+
+/* タグ選択部分 */
+.tag-group {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* 横5列 */
+  grid-auto-rows: auto;
+  gap: 19px 30px;
+  max-width: 100%;
+  margin: 32px auto 40px;
+  justify-items: start;
+}
+
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  color: #2a2a2a;
+  transition: color 0.2s ease;
+   white-space: nowrap;
+}
+
+.form-check:hover {
+  color: #417fd1;
+}
+
+.form-check-input {
+  transform: scale(1.15);
+  accent-color: #7da6ff;
+  cursor: pointer;
+}
+
+.form-check-label {
+  cursor: pointer;
+  font-weight: 500;
+}

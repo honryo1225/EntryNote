@@ -1,63 +1,124 @@
+<div class="tweet-show-container">
 
-<h3>Tweet詳細</h3>
-<div class="tweet">
-  <p><%= @tweet.kigyoumei %></p>
-  <p><%= @tweet.mypage_url %></p>
-  <% @tweet.tags.each do |tag| %>
-    <span><%= tag.name %></span>
-  <% end %>
-  <br>
+  <!-- タイトル & いいね -->
+  <div class="tweet-header">
+    <h1 class="tweet-title marker"><%= @tweet.kigyoumei %></h1>
 
-  <p><%= @tweet.created_at %></p>
-
- <% if user_signed_in? && current_user.id == @tweet.user_id %>
-      <%= link_to "編集する", edit_tweet_path(@tweet.id) %>
-      <%= link_to "削除する", tweet_path(@tweet.id), method: :delete %>
- <% end %> 
-
-
-  <% if user_signed_in? %>
-     <% if current_user.already_liked?(@tweet) %>
-        <%= link_to tweet_like_path(id: @tweet.id, tweet_id: @tweet.id), data: { turbo_method: :delete } do %>
-            <p>いいねを取り消す</p><%= @tweet.likes.count %>
-     <% end %>
-      <% else %>
-        <%= link_to tweet_likes_path(id: @tweet.id, tweet_id: @tweet.id), data: { turbo_method: :post }  do %>
-            <p>いいね</p><%= @tweet.likes.count %>
+    <div class="tweet-like">
+      <% if user_signed_in? %>
+        <% if current_user.already_liked?(@tweet) %>
+          <%= link_to tweet_like_path(id: @tweet.id, tweet_id: @tweet.id),
+                      data: { turbo_method: :delete }, class: "like-link" do %>
+            <i class="fa-solid fa-heart liked"></i>
+            <span><%= @tweet.likes.count %></span>
+          <% end %>
+        <% else %>
+          <%= link_to tweet_likes_path(id: @tweet.id, tweet_id: @tweet.id),
+                      data: { turbo_method: :post }, class: "like-link" do %>
+            <i class="fa-regular fa-heart not-liked"></i>
+            <span><%= @tweet.likes.count %></span>
+          <% end %>
         <% end %>
-  <% end %>
-<% else %>
-    <p>いいねの数 = </p><%= @tweet.likes.count %>
-<% end %>
-
-
-<h2>いいねしたユーザー</h2>
-<% @tweet.liked_users.each do |user| %>
-  <li><%= user.email %></li>
-<% end %>
-</div>
-
-<div class="comment-wrapper">
-  <p>コメント一覧</p>
-  <% @comments.each do |c| %>
-    <div>
-      <%= c.user.email unless c.user.blank? %>
-      <br>
-      <%= c.content %>
-    </div>
-      <br>
-  <% end %>
-
-  <% if user_signed_in? %>
-    <%= form_with(model: [@tweet, @comment], local: true) do |f| %>
-      <%= f.text_area :content %>
-      <%= button_tag type: "submit" do %>
-        <i class="far fa-comments"></i> コメントする
+      <% else %>
+        <p class="like-count">♥ <%= @tweet.likes.count %></p>
       <% end %>
-    <% end %>
+    </div>
+  </div>
+
+
+  <!-- 企業画像 -->
+  <% if @tweet.image.attached? %>
+    <div class="tweet-image-wrapper">
+      <%= image_tag @tweet.image, class: "tweet-image" %>
+    </div>
   <% end %>
+
+
+  <!-- 投稿の詳細情報 -->
+  <div class="tweet-info">
+
+    <p><span class="info-label">業界：</span>
+      <% @tweet.tags.each do |tag| %>
+        <span class="tag"><%= tag.name %></span>
+      <% end %>
+    </p>
+
+    <p>
+      <span class="info-label">締切日：</span>
+      <%= @tweet.created_at.strftime("%Y/%m/%d") %>
+    </p>
+
+    <p>
+      <span class="info-label">マイページURL：</span>
+      <%= link_to @tweet.mypage_url, @tweet.mypage_url, target: "_blank", class: "mypage-link" %>
+    </p>
+  </div>
+
+
+  <!-- 編集・削除ボタン（投稿者だけ） -->
+  <% if user_signed_in? && current_user.id == @tweet.user_id %>
+    <div class="tweet-edit-btns">
+      <%= link_to "編集する", edit_tweet_path(@tweet), class: "btn-border" %>
+
+      <%= link_to "削除",
+                  tweet_path(@tweet),
+                  data: { turbo_method: :delete, turbo_confirm: "本当に削除しますか？" },
+                  class: "btn-border delete-btn" %>
+    </div>
+  <% end %>
+
+
+  <!-- コメント投稿欄 -->
+  <div class="comment-post-area">
+    <h2 class="section-title marker">コメントを書く</h2>
+
+    <% if user_signed_in? %>
+      <%= form_with(model: [@tweet, @comment], local: true, class: "comment-form") do |f| %>
+        <%= f.text_area :content, class: "comment-input", placeholder: "コメントを入力…" %>
+
+        <%= button_tag type: "submit", class: "btn-border comment-submit-btn" do %>
+          <i class="far fa-comments"></i> コメントする
+        <% end %>
+      <% end %>
+    <% else %>
+      <p>コメントにはログインが必要です。</p>
+    <% end %>
+  </div>
+
+
+  <!-- コメント一覧 -->
+  <div class="comment-list-area">
+    <h2 class="section-title marker">コメント一覧</h2>
+
+    <div class="comment-list">
+      <% @comments.each do |c| %>
+        <div class="comment-item">
+
+          <!-- アイコン -->
+          <% if c.user.image.attached? %>
+            <%= image_tag c.user.image, class: "comment-avatar" %>
+          <% else %>
+            <div class="comment-avatar no-image">No Img</div>
+          <% end %>
+
+          <!-- コメント本文 -->
+          <div class="comment-body">
+            <p class="comment-user"><%= c.user.name %></p>
+            <p class="comment-text"><%= c.content %></p>
+          </div>
+
+        </div>
+          <% if user_signed_in? && c.user_id == current_user.id %>
+            <%= link_to tweet_comment_path(@tweet, c), data: { turbo_method: :delete, turbo_confirm: "コメントを削除しますか？" },class: "comment-delete-btn" do %>
+            <i class="fa-solid fa-trash"></i>
+            <% end %>
+          <% end %>
+
+      <% end %>
+    </div>
+  </div>
+
 </div>
 
-<%= link_to "Tweet一覧に戻る", tweets_path %>
 
 

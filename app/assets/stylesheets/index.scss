@@ -1,0 +1,473 @@
+/* ===========================
+   Figma風 ミニマルカレンダー
+=========================== */
+
+/* カレンダー外側ボックス */
+.calendar-box {
+  width: 85%;
+  margin: 40px auto;
+  padding: 40px 50px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.06);
+  position: relative;
+  overflow: visible;
+}
+
+/* 背景の淡い円（Figma風） */
+.calendar-bg-circle,
+.calendar-bg-circle2 {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid #d6e8ff;
+  z-index: -1;
+  opacity: 0.8;
+}
+
+.calendar-bg-circle {
+  width: 240px;
+  height: 240px;
+  top: -30px;
+  left: -40px;
+}
+
+.calendar-bg-circle2 {
+  width: 160px;
+  height: 160px;
+  bottom: -40px;
+  right: -40px;
+}
+
+/* -------------------
+   simple_calendar Base
+---------------------- */
+
+.simple-calendar table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.simple-calendar th {
+  background: #f5f7fb;
+  padding: 12px;
+  font-weight: 600;
+  color: #6b6b6b;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 13px;
+}
+
+.simple-calendar td {
+  height: 110px;
+  vertical-align: top;
+  padding: 0;
+  border: 1px solid #f1f3f6;
+}
+
+/* -------------------
+   カスタムセル
+---------------------- */
+
+.calendar-cell {
+  width: 100%;
+  height: 100%;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  border-radius: 14px;
+  background: #ffffff;
+  transition: 0.25s ease;
+  position: relative;
+  overflow: visible;
+}
+
+/* hoverでふわっと浮く */
+.calendar-cell:hover {
+  background: #f9fbff;
+  box-shadow: 0 5px 14px rgba(0,0,0,0.08);
+  transform: translateY(-3px);
+  z-index: auto !important;
+}
+
+/* 日付表示部分 */
+.day-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.day-number {
+  font-weight: 600;
+  font-size: 14px;
+  color: #333;
+}
+
+/* Figma風ブルーバッジ */
+.badge {
+  background: #4a90e2;
+  color: #fff;
+  padding: 3px 7px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+/* -------------------
+   ドロップダウン
+---------------------- */
+
+.dropdown {
+  display: none;
+  position: absolute;
+  top: 40px;
+  left: 5px;
+  width: 170px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 14px 12px;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.12);
+  position: fixed !important; /* 最前面へ */
+  z-index: 999999 !important;
+  pointer-events: auto;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.dropdown.is-open {
+  display: block;
+}
+
+.dropdown ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.dropdown li {
+  font-size: 13px;
+  padding: 6px 0;
+  border-bottom: 1px solid #eceff3;
+}
+
+.dropdown li:last-child {
+  border-bottom: none;
+}
+
+/* アニメーション */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* 投稿セル */
+.calendar-cell.has-tweets {
+  cursor: pointer;
+  border-left: 4px solid #4a90e2; /* アクセントライン（Figma風） */
+}
+
+/* -----------------------------------
+   ドロップダウン（Figma風・上級デザイン）
+----------------------------------- */
+.dropdown {
+  display: none;
+  position: fixed !important;
+
+  /* サイズ */
+  min-width: 260px;
+  max-width: 320px;
+
+  /* 背景 */
+  background: #ffffff;
+  border-radius: 16px;
+
+  /* 内側の余白 */
+  padding: 16px 18px;
+
+  /* 影（高級感を出す） */
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.08),
+    0 2px 6px rgba(0, 0, 0, 0.05);
+
+  /* アニメーション */
+  animation: dropdownFade 0.18s ease-out;
+
+  /* 常に最上位 */
+  z-index: 999999 !important;
+}
+
+/* 表示時 */
+.dropdown.is-open {
+  display: block;
+}
+
+/* fade animation */
+@keyframes dropdownFade {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* -----------------------------------
+   リスト
+----------------------------------- */
+.dropdown ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.dropdown li {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+
+  padding: 10px 0;
+  border-bottom: 1px solid #eef1f5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dropdown li:last-child {
+  border-bottom: none;
+}
+
+/* 企業名リンク */
+.dropdown a {
+  text-decoration: none;
+  color: #2a66cc;
+  font-weight: 600;
+}
+
+/* 時刻(00:00) 部分 */
+.dropdown small {
+  color: #6d6d6d;
+  font-size: 12px;
+}
+
+/* hover 時 (軽く持ち上がるような演出) */
+.dropdown li:hover {
+  background: #f6f9ff;
+  border-radius: 8px;
+  padding-left: 6px;
+  transition: 0.15s ease;
+}
+
+/* ======================================
+   Ranking セクション
+====================================== */
+
+.ranking-title {
+  text-align: left;
+  font-size: 26px;
+  font-weight: 600;
+  margin: 60px 0 25px 8%;
+  color: #333;
+}
+
+/* 2カラム グリッド */
+.ranking-list {
+  width: 85%;
+  margin: 0 auto 80px auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+}
+
+/* ---- カード ---- */
+.ranking-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 25px;
+  position: relative;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+
+  box-shadow:
+    0 6px 18px rgba(0,0,0,0.08),
+    0 2px 4px rgba(0,0,0,0.05);
+
+  transition: 0.25s ease;
+}
+
+.ranking-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 10px 28px rgba(0,0,0,0.10),
+    0 4px 10px rgba(0,0,0,0.06);
+}
+
+/* ---- 企業ロゴ ---- */
+.ranking-logo {
+  width: 120px;
+  height: 80px;
+  background: #fff;
+  border-radius: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.ranking-company-logo {
+  max-width: 100%;
+  max-height: 70%;
+  object-fit: contain;
+}
+
+/* ---- 企業情報 ---- */
+.ranking-info {
+  flex: 1;
+  position: relative;
+}
+
+.ranking-rank {
+  font-size: 16px;
+  font-weight: 600;
+  color: #4a90e2;
+  margin-bottom: 4px;
+}
+
+.ranking-company {
+  font-size: 18px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 6px;
+}
+
+.ranking-likes {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+/* URL */
+.ranking-url {
+  color: #3b6dd8;
+  font-size: 13px;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.ranking-url:hover {
+  text-decoration: underline;
+}
+
+/* ---- 背景の淡い円（Figmaっぽさの再現） ---- */
+.ranking-bg-circle {
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  border: 2px solid #d6e8ff;
+  border-radius: 50%;
+  right: -20px;
+  bottom: -20px;
+  z-index: -1;
+}
+
+/* ======================================
+   ランキング 3位レイアウト
+====================================== */
+
+.ranking-title {
+  font-size: 26px;
+  font-weight: 600;
+  margin: 50px 0 20px 8%;
+  color: #333;
+}
+
+/* 3カード 横並び */
+.ranking-list-three {
+  width: 85%;
+  margin: 0 auto 60px auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+/* ---- カード ---- */
+.ranking-card-three {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 24px;
+  position: relative;
+  text-align: center;
+
+  box-shadow:
+    0 6px 18px rgba(0,0,0,0.08),
+    0 2px 4px rgba(0,0,0,0.05);
+
+  transition: 0.25s ease;
+}
+
+.ranking-card-three:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 10px 28px rgba(0,0,0,0.1),
+    0 4px 10px rgba(0,0,0,0.06);
+}
+
+/* ロゴ */
+.ranking-logo-three {
+  width: 100%;
+  height: 90px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  margin-bottom: 16px;
+}
+
+.ranking-company-logo {
+  max-width: 90%;
+  max-height: 70%;
+  object-fit: contain;
+}
+
+/* 情報 */
+.rank-number {
+  font-size: 18px;
+  font-weight: bold;
+  color: #4a90e2;
+  margin-bottom: 6px;
+}
+
+.company-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 6px;
+}
+
+.likes {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.company-url {
+  color: #3b6dd8;
+  font-size: 13px;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.company-url:hover {
+  text-decoration: underline;
+}
+
+/* 背景円（Figma） */
+.ranking-bg-circle-three {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  border: 2px solid #d6e8ff;
+  border-radius: 50%;
+  right: -12px;
+  bottom: -12px;
+  z-index: -1;
+}

@@ -1,25 +1,40 @@
-<h2>Change your password</h2>
+<div class="reset-container">
 
-<%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :put }) do |f| %>
-  <%= render "users/shared/error_messages", resource: resource %>
-  <%= f.hidden_field :reset_password_token %>
+  <h1 class="reset-title"><span class="marker">Change Password</span></h1>
 
-  <div class="field">
-    <%= f.label :password, "New password" %><br />
-    <% if @minimum_password_length %>
-      <em>(<%= @minimum_password_length %> characters minimum)</em><br />
-    <% end %>
-    <%= f.password_field :password, autofocus: true, autocomplete: "new-password" %>
+  <%= form_for(resource, as: resource_name, 
+        url: password_path(resource_name), 
+        html: { method: :put, class: "reset-form" }) do |f| %>
+
+    <%= render "users/shared/error_messages", resource: resource %>
+    <%= f.hidden_field :reset_password_token %>
+
+    <div class="form-group">
+      <%= f.label :password, "新しいパスワード", class: "form-label" %>
+      <%= f.password_field :password, autofocus: true,
+            autocomplete: "new-password",
+            class: "form-input", placeholder: "新しいパスワードを入力" %>
+      <% if @minimum_password_length %>
+        <p class="password-note">※ <%= @minimum_password_length %> 文字以上</p>
+      <% end %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :password_confirmation, "パスワード再入力", class: "form-label" %>
+      <%= f.password_field :password_confirmation, 
+            autocomplete: "new-password",
+            class: "form-input", placeholder: "もう一度入力" %>
+    </div>
+
+    <div class="form-actions">
+      <%= button_tag type: "submit", class: "btn-border" do %>
+        パスワードを変更する
+      <% end %>
+    </div>
+
+  <% end %>
+
+  <div class="reset-links">
+    <%= render "users/shared/links" %>
   </div>
-
-  <div class="field">
-    <%= f.label :password_confirmation, "Confirm new password" %><br />
-    <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
-  </div>
-
-  <div class="actions">
-    <%= f.submit "Change my password" %>
-  </div>
-<% end %>
-
-<%= render "users/shared/links" %>
+</div>

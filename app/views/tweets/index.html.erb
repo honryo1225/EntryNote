@@ -1,95 +1,126 @@
 <% if user_signed_in?  %>
 
- <h3>一覧ページ</h3>
- <%= link_to "About", tweets_about_path %>
+<!-- ==========================
+      カレンダー部分
+=========================== -->
 
-  <%= link_to "新規投稿へ", new_tweet_path %>
-  <% if user_signed_in? %>
-   <%= link_to "マイページへ", user_path(current_user.id) %>
-  <% end %>
+<div class="calendar-box">
+  <div class="calendar-bg-circle"></div>
+  <div class="calendar-bg-circle2"></div>
 
-<h3>投稿を検索</h3>
-    <%= form_tag({controller:"tweets",action:"index"}, method: :get) do %>
-       <%= text_field_tag :search %>
-          <% Tag.all.each do |t| %>
-           <li><%= check_box :tag_ids, t.name %><%= t.name %></li>
-          <% end %>
-      <%= submit_tag '検索' %>
-    <% end %>
+  <%= month_calendar events: @tweet do |date, tweets_of_day| %>
+    <% count = tweets_of_day.count %>
+    <% has_tweets = count > 0 %>
 
+    <div class="calendar-cell <%= 'has-tweets' if has_tweets %>"
+         <% if has_tweets %> data-date="<%= date %>" data-count="<%= count %>" <% end %>>  
 
-  <%= form_tag({controller:"tweets",action:"index"}, method: :get) do %>
-    <%= text_field_tag :tag %>
-    <%= submit_tag 'タグを追加' %>
-  <% end %>
+      <div class="day-header">
+        <span class="day-number"><%= date.day %></span>
 
-   <h3>ランキング</h3>
-
-
-
-
-<% @tweet.each do |t| %>
-    <div class="tweet">
-        <% if t.image.attached? %>
-          <%= image_tag t.image, size: '250x200'%>
+        <% if has_tweets %>
+          <span class="badge"><%= count %></span>
         <% end %>
-          <%= t.kigyoumei %>
-         <%= link_to "詳細", tweet_path(t.id) %>
-          <% if user_signed_in? %>
-           <% if current_user.already_liked?(t) %>
-           <%= link_to tweet_like_path(id: t.id, tweet_id: t.id), data: { turbo_method: :delete } do %>
-            <p>いいねを取り消す</p><%= t.likes.count %>
-          <% end %>
+      </div>
 
-          <% else %>
-            <%= link_to tweet_likes_path(id: t.id, tweet_id: t.id), data: { turbo_method: :post }  do %>
-           
-            <i class="fa-regular fa-thumbs-up"></i>
+      <% if has_tweets %>
+        <div class="dropdown" data-dropdown-for="<%= date %>">
+          <ul>
+            <% tweets_of_day.each do |t| %>
+              <li>
+                <%= link_to t.kigyoumei, tweet_path(t) %>
+                <% if t.start_time.present? %>
+                  (<%= t.start_time.strftime("%H:%M") %>)
+                <% end %>
+              </li>
             <% end %>
-          <% end %>
+          </ul>
+        </div>
+      <% end %>
 
-          <% else %>
-           <p>いいねの数 = </p><%= t.likes.count %>
-           
-          <% end %>
-       
     </div>
-<% end %>
+  <% end %>
+</div>  <!-- ← ← カレンダーは絶対ここで閉じる！！ -->
 
 
+<!-- ==========================
+      Ranking セクション（3位横並び）
+=========================== -->
+
+<h2 class="ranking-title">Ranking</h2>
+
+<div class="ranking-list-three">
+  <% @rank_tweets.first(3).each_with_index do |t, i| %>
+    <div class="ranking-card-three">
+
+      <div class="ranking-logo-three">
+        <% if t.image.attached? %>
+          <%= image_tag t.image, class: "ranking-company-logo" %>
+        <% end %>
+      </div>
+
+      <div class="ranking-info-three">
+        <p class="rank-number"><%= i+1 %>位</p>
+        <p class="company-name"><%= link_to t.kigyoumei, tweet_path(t) %>
+</p>
+        <p class="likes">いいね数：<%= t.likes.count %></p>
+
+        <% if t.mypage_url.present? %>
+          <a href="<%= t.mypage_url %>" class="company-url" target="_blank">
+            <%= t.mypage_url %>
+          </a>
+        <% end %>
+      </div>
+
+      <div class="ranking-bg-circle-three"></div>
+
+    </div>
+  <% end %>
+</div>
+
+<script>
+document.addEventListener("turbo:load", () => {
+  document.addEventListener("click", (e) => {
+
+    const opened = document.querySelectorAll(".dropdown.is-open");
+
+    if (e.target.closest(".dropdown")) return;
+
+    const cell = e.target.closest(".calendar-cell.has-tweets");
+
+    if (cell) {
+      const date = cell.dataset.date;
+      const dropdown = document.querySelector(
+        `.dropdown[data-dropdown-for="${date}"]`
+      );
+
+      if (!dropdown) return;
+
+      // ---- ★ dropdown を body 直下に移動 ★ ----
+      document.body.appendChild(dropdown);
+
+      // セルの位置を取得して dropdown を配置
+      const rect = cell.getBoundingClientRect();
+      dropdown.style.position = "fixed";
+      dropdown.style.top = (rect.bottom + 6) + "px";
+      dropdown.style.left = rect.left + "px";
+
+      // 他の dropdown を閉じる
+      opened.forEach(el => {
+        if (el !== dropdown) el.classList.remove("is-open");
+      });
+
+      dropdown.classList.toggle("is-open");
+      return;
+    }
+
+    opened.forEach(el => el.classList.remove("is-open"));
+  });
+});
+
+</script>
 
 
-<p id="notice"><%= notice %></p>
-
-<h1>EntryNote</h1>
-
-<table>
-  <thead>
-    <tr>
-      <th>タイトル</th>
-      <th>時間</th>
-      <th colspan="3"></th>
-    </tr>
-      </thead>
-
-      <tbody>
-  
-     </tbody>
-     </table>
-
-  <br>
-
-  <%= link_to '新規投稿へ', new_tweet_path %>
-
-  <%= month_calendar events: @tweet do |date, tweet| %>
-   <%= date.day %>
-
-    <% tweet.each do |tweet| %>
-      <div>
-       <%= link_to tweet.kigyoumei, tweet_path(tweet) %>
-       </div>
-    <% end %>
- <% end %>
 
 
 <% end %>

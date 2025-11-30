@@ -1,26 +1,36 @@
-<h2>Log in</h2>
+<div class="login-container">
 
-<%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
-  <div class="field">
-    <%= f.label :email %><br />
-    <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
-  </div>
+  <h1 class="login-title"><span class="marker">Log in</span></h1>
 
-  <div class="field">
-    <%= f.label :password %><br />
-    <%= f.password_field :password, autocomplete: "current-password" %>
-  </div>
+  <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "login-form" }) do |f| %>
 
-  <% if devise_mapping.rememberable? %>
-    <div class="field">
-      <%= f.check_box :remember_me %>
-      <%= f.label :remember_me %>
+    <div class="form-group">
+      <%= f.label :email, "メールアドレス", class: "form-label" %>
+      <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-input", placeholder: "example@mail.com" %>
     </div>
+
+    <div class="form-group">
+      <%= f.label :password, "パスワード", class: "form-label" %>
+      <%= f.password_field :password, autocomplete: "current-password", class: "form-input" %>
+    </div>
+
+    <% if devise_mapping.rememberable? %>
+      <div class="form-group remember-me">
+        <%= f.check_box :remember_me %>
+        <%= f.label :remember_me, "ログイン状態を保持する", class: "remember-label" %>
+      </div>
+    <% end %>
+
+    <div class="form-actions">
+      <%= button_tag type: 'submit', class: "btn-border" do %>
+        ログイン
+      <% end %>
+    </div>
+
   <% end %>
 
-  <div class="actions">
-    <%= f.submit "Log in" %>
+  <div class="login-links">
+    <%= render "users/shared/links" %>
   </div>
-<% end %>
 
-<%= render "users/shared/links" %>
+</div>

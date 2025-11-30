@@ -1,16 +1,29 @@
-<h2>Forgot your password?</h2>
+<div class="forgot-container">
 
-<%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post }) do |f| %>
-  <%= render "users/shared/error_messages", resource: resource %>
+  <h1 class="forgot-title"><span class="marker">Forgot Password</span></h1>
 
-  <div class="field">
-    <%= f.label :email %><br />
-    <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
+  <%= form_for(resource, as: resource_name, 
+               url: password_path(resource_name), 
+               html: { method: :post, class: "forgot-form" }) do |f| %>
+
+    <%= render "users/shared/error_messages", resource: resource %>
+
+    <div class="form-group">
+      <%= f.label :email, "メールアドレス", class: "form-label" %>
+      <%= f.email_field :email, autofocus: true, autocomplete: "email", 
+          class: "form-input", placeholder: "example@mail.com" %>
+    </div>
+
+    <div class="form-actions">
+      <%= button_tag type: "submit", class: "btn-border" do %>
+        パスワード再設定メールを送信
+      <% end %>
+    </div>
+
+  <% end %>
+
+  <div class="forgot-links">
+    <%= render "users/shared/links" %>
   </div>
 
-  <div class="actions">
-    <%= f.submit "Send me reset password instructions" %>
-  </div>
-<% end %>
-
-<%= render "users/shared/links" %>
+</div>

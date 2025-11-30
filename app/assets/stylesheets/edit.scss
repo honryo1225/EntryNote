@@ -1,0 +1,113 @@
+.edit-post-container {
+  max-width: 800px;
+  margin: 100px auto;
+  padding: 40px 60px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  font-family:"Noto Serif JP";
+  transform: scale(0.8.5);
+}
+
+
+span.marker{
+    font-size: 40px;
+    font-weight: 600;
+    width: 650px;
+    background: linear-gradient(transparent 65%, #cfe5ff8f 70%);
+    border-bottom: 1px solid #e0e0e0;
+    margin-bottom: 30px;
+}
+
+
+.form-group {
+   display: block !important;
+}
+
+.form-labell {
+  margin-top: 20px;  
+  display: block;
+  white-space: nowrap;
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+
+
+.form-input1 {
+  width: 600px;
+  padding: 10px 12px;
+  border: 1px solid #cbd7e7;
+  border-radius: 6px;
+  font-size: 15px;
+  background: #f8fbff;
+  transition: all 0.25s ease;
+  font-family: inherit;
+  display: block;
+}
+
+.form-input2{
+    width: 600px;
+  padding: 10px 12px;
+  border: 1px solid #cbd7e7;
+  border-radius: 6px;
+  font-size: 15px;
+  background: #f8fbff;
+  transition: all 0.25s ease;
+  font-family: inherit;
+}
+
+.checkbox-group {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* 横5列 */
+  grid-auto-rows: auto;
+  gap: 10px 50px;
+  max-width: 100%;
+  margin: 32px auto 40px;
+  justify-items: start;
+}
+
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 15px;
+  color: #2a2a2a;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+.checkbox-item:hover {
+  color: #417fd1;
+}
+
+
+
+.form-label {
+  cursor: pointer;
+  font-weight: 500;
+}
+
+
+
+
+.form-actions {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.current-image-label {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.current-image {
+  max-width: 200px;
+  border-radius: 10px;
+  margin-top: 5px;
+}
+
+

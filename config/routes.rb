@@ -1,15 +1,16 @@
 Rails.application.routes.draw do
-  devise_for :users
-  resources :users, only: [:show] 
-  get 'tweets/:tweet_id/likes' => 'likes#create'
-  get 'tweets/:tweet_id/likes/:id' => 'likes#destroy'
-  get 'tweets/about' => 'about_tweet'
-  resources :tweets
+  devise_for :users, controllers: {registrations: 'users/registrations'}
 
+  
+  resources :users, only: [:show] 
+  get 'tweets/about' => 'about_tweet'
+  get 'tweets/rogin' => 'rogin_tweet'
+  
   resources :tweets do
   resources :likes, only: [:create, :destroy]
-  resources :comments, only: [:create]
+  resources :comments, only: [:create, :destroy]
+  
   end
   
-  root "tweets#index"
+  root "tweets#rogin"
 end

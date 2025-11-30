@@ -1,43 +1,79 @@
-<h1>usersshow</h1>
-<p>名前 : <%= @user.name %></p>
-<p>メールアドレス : <%= @user.email %></p>
-<p>プロフィール : <%= @user.profile %></p>
-<% if @user.image.attached? %>
-     <%= image_tag  @user.image, size: '250x200'%>
-<% end %>
-<% if current_user.id == @user.id %>
-  <%= link_to "編集する", edit_user_registration_path %>
-<% end %>
+<div class="mypage-container">
 
-<h2>ユーザーの投稿一覧</h2>
-<% @user.tweets.each do |t| %>
-  <%= t.user.name %>
-  <br>
-  <%= t.kigyoumei %>
-  <br>
-  <%= t.start_time %>
-  <br>
-  <%= t.mypage_url %>
-  <% if t.image.attached? %>
-          <%= image_tag t.image, size: '250x200'%>
-  <% end %>
-<% end %>
+  <h1 class="mypage-title">
+    <span class="marker">My page</span>
+  </h1>
 
-<h2>ユーザーがいいねした投稿一覧</h2>
-<% @user.liked_tweets.each do |t| %>
-  <%= t.user.name %>
-  <br>
-  <%= t.kigyoumei %>
-  <br>
-  <%= t.start_time %>
-  <br>
-  <%= t.mypage_url %>
-  <br>
-  <% if t.image.attached? %>
-     <%= image_tag t.image, size: '250x200'%>
-     <% end %>
-     <%= link_to "詳細へ", tweet_path(t.id) %>
-<% end %>
-  
-<br>
-<%= link_to "Tweet一覧に戻る", tweets_path %>
+  <!-- プロフィールエリア -->
+  <div class="profile-section">
+
+    <div class="profile-left">
+      <% if @user.image.attached? %>
+        <%= image_tag @user.image, class: "profile-image" %>
+      <% else %>
+        <div class="profile-image placeholder">No Image</div>
+      <% end %>
+    </div>
+
+    <div class="profile-right">
+      <p><span class="profile-label">名前：</span> <%= @user.name %></p>
+      <p><span class="profile-label">メール：</span> <%= @user.email %></p>
+      <p><span class="profile-label">プロフィール：</span><br>
+        <%= simple_format(@user.profile) %>
+      </p>
+
+      <% if current_user.id == @user.id %>
+        <%= link_to "プロフィールを編集", edit_user_registration_path, class: "btn-border profile-edit-btn" %>
+      <% end %>
+    </div>
+
+  </div>
+
+  <!-- 投稿一覧 -->
+<div class="mypage-block">
+  <h2 class="section-title"><span class="marker">投稿一覧</span></h2>
+
+  <div class="horizontal-scroll">
+    <% @user.tweets.each do |t| %>
+      <div class="mypage-card scroll-card">
+        <div class="mypage-card-header">
+          <strong><%= t.kigyoumei %></strong>
+          <span class="date"><%= t.start_time&.strftime("%Y/%m/%d") %></span>
+        </div>
+
+        <% if t.image.attached? %>
+          <%= image_tag t.image, class: "card-image" %>
+        <% end %>
+
+        <p class="mypage-url"><%= t.mypage_url %></p>
+
+        <%= link_to "詳細へ", tweet_path(t.id), class: "more-link" %>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+
+<!-- いいね一覧 -->
+<div class="mypage-block">
+  <h2 class="section-title"><span class="marker">いいねした投稿</span></h2>
+
+  <div class="horizontal-scroll">
+    <% @user.liked_tweets.each do |t| %>
+      <div class="mypage-card scroll-card">
+        <div class="mypage-card-header">
+          <strong><%= t.kigyoumei %></strong>
+          <span class="date"><%= t.start_time&.strftime("%Y/%m/%d") %></span>
+        </div>
+
+        <% if t.image.attached? %>
+          <%= image_tag t.image, class: "card-image" %>
+        <% end %>
+
+        <p class="mypage-url"><%= t.mypage_url %></p>
+
+        <%= link_to "詳細へ", tweet_path(t.id), class: "more-link" %>
+      </div>
+    <% end %>
+  </div>
+</div>

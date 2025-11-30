@@ -1,0 +1,549 @@
+/* --- 全体 --- */
+.mypage-container {
+  max-width: 900px;
+  margin: 120px auto;
+  padding: 40px 50px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+  font-family: "Noto Serif JP";
+}
+
+/* --- 見出しマーカー --- */
+.marker {
+  background: linear-gradient(transparent 65%, #CFE5FF 65%);
+  padding: 0 6px;
+}
+
+/* --- タイトル --- */
+.mypage-title {
+  font-size: 40px;
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+/* --- プロフィールセクション --- */
+.profile-section {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 60px;
+}
+
+.profile-left {
+  flex-shrink: 0;
+}
+
+.profile-image {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* 画像ない場合の四角 */
+.profile-image.placeholder {
+  background: #e3e3e3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.profile-right p {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.profile-label {
+  font-weight: 700;
+}
+
+/* プロフィール編集ボタン */
+.profile-edit-btn {
+  margin-top: 15px;
+}
+
+/* --- セクションタイトル --- */
+.section-title {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+/* --- カード（投稿 / いいね） --- */
+.mypage-card {
+  background: #f9fcff;
+  padding: 18px 22px;
+  border-radius: 14px;
+  margin-bottom: 22px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.mypage-card-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.date {
+  color: #777;
+  font-size: 14px;
+}
+
+.card-image {
+  width: 100%;
+  max-width: 300px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.15);
+}
+
+.mypage-url {
+  font-size: 15px;
+  color: #333;
+  margin-bottom: 10px;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+/* 詳細へのリンク */
+.more-link {
+  color: #2c6fbb;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* 横スクロール全体 */
+.horizontal-scroll {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  padding-top: 10px;
+  scroll-snap-type: x mandatory;
+}
+
+/* スクロールバー非表示（スマホ最適化） */
+.horizontal-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+.horizontal-scroll::-webkit-scrollbar-thumb {
+  background: #cfe5ff;
+  border-radius: 4px;
+}
+.horizontal-scroll::-webkit-scrollbar-track {
+  background: #f4faff;
+}
+
+/* カード（横スクロール専用） */
+.scroll-card {
+  min-width: 260px;       /* カードの横幅 */
+  max-width: 260px;
+  background: #f9fcff;
+  padding: 18px 22px;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  scroll-snap-align: start;
+  flex-shrink: 0;          /* 横に並べ続ける */
+}
+
+/* カード内の画像 */
+.scroll-card .card-image {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* カードの見出し */
+.mypage-card-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.mypage-card-header strong {
+  font-size: 17px;
+}
+
+.mypage-card-header .date {
+  font-size: 13px;
+  color: #666;
+}
+
+/* 各種文字 */
+.mypage-url {
+  color: #444;
+  font-size: 14px;
+  margin-bottom: 8px;
+text-decoration: none;
+  word-break: break-all;
+}
+
+/* --- Edit Profile Container --- */
+.edit-profile-container {
+  max-width: 800px;
+  margin: 120px auto;
+  padding: 40px 50px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+  font-family: "Noto Serif JP";
+}
+
+/* 見出し */
+.edit-title {
+  text-align: center;
+  font-size: 38px;
+  margin-bottom: 40px;
+}
+
+.marker {
+  background: linear-gradient(transparent 65%, #CFE5FF 65%);
+  padding: 0 6px;
+}
+
+/* --- Form --- */
+.edit-profile-form .form-group {
+  margin-bottom: 30px;
+}
+
+.form-label {
+  display: block;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #222;
+}
+
+.form-input,
+.form-file,
+.form-textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #cbd7e7;
+  border-radius: 10px;
+  background: #f8fbff;
+  font-size: 16px;
+  transition: 0.25s;
+  font-family: inherit;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  border-color: #5d9ce6;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px #cfe5ff66;
+}
+
+.form-textarea {
+  height: 120px;
+  resize: vertical;
+}
+
+.current-image-wrapper {
+  margin-top: 10px;
+}
+
+.current-image-text {
+  font-size: 14px;
+  color: #555;
+}
+
+.current-image {
+  width: 160px;
+  border-radius: 12px;
+  margin-top: 6px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+}
+
+.form-actions {
+  text-align: center;
+  margin-top: 40px;
+}
+
+/* btn-border は既存のスタイルを使用 */
+/* --- Signup Container --- */
+.signup-container {
+  max-width: 650px;
+  margin: 120px auto;
+  padding: 40px 50px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+  font-family: "Noto Serif JP";
+}
+
+/* Title */
+.signup-title {
+  text-align: center;
+  font-size: 38px;
+  margin-bottom: 40px;
+}
+
+.marker {
+  background: linear-gradient(transparent 65%, #CFE5FF 65%);
+  padding: 0 6px;
+}
+
+/* Form */
+.signup-form .form-group {
+  margin-bottom: 28px;
+}
+
+.form-label {
+  display: block;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #cbd7e7;
+  border-radius: 10px;
+  background: #f8fbff;
+  font-size: 16px;
+  transition: 0.25s ease;
+  font-family: inherit;
+}
+
+.form-input:focus {
+  border-color: #5d9ce6;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px #cfe5ff66;
+}
+
+.pw-note {
+  font-size: 14px;
+  color: #666;
+  margin-left: 8px;
+}
+
+/* Submit */
+.form-actions {
+  text-align: center;
+  margin-top: 40px;
+}
+
+/* Links (ログインはこちら等) */
+.signup-links {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 16px;
+}
+
+/* -------- Login Container -------- */
+.login-container {
+  max-width: 650px;
+  margin: 120px auto;
+  padding: 40px 50px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+  font-family: "Noto Serif JP";
+}
+
+/* Title */
+.login-title {
+  text-align: center;
+  font-size: 40px;
+  font-weight: 600;
+  margin-bottom: 45px;
+}
+
+.marker {
+  background: linear-gradient(transparent 65%, #CFE5FF 65%);
+  padding: 0 6px;
+}
+
+/* -------- Form -------- */
+.login-form .form-group {
+  margin-bottom: 28px;
+}
+
+.form-label {
+  display: block;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #1a1a1a;
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #cbd7e7;
+  border-radius: 10px;
+  background: #f8fbff;
+  font-size: 16px;
+  transition: 0.25s ease;
+  font-family: inherit;
+}
+
+.form-input:focus {
+  border-color: #5d9ce6;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px #cfe5ff66;
+}
+
+/* Remember me */
+.remember-me {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.remember-label {
+  font-size: 16px;
+  color: #333;
+}
+
+/* Submit button */
+.form-actions {
+  text-align: center;
+  margin-top: 35px;
+}
+
+/* Links (パスワード忘れた場合など) */
+.login-links {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 16px;
+}
+
+/* -------- Forgot Password Page -------- */
+
+.forgot-container {
+  max-width: 650px;
+  margin: 120px auto;
+  padding: 40px 50px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+  font-family: "Noto Serif JP";
+}
+
+.forgot-title {
+  text-align: center;
+  font-size: 40px;
+  font-weight: 600;
+  margin-bottom: 45px;
+}
+
+.marker {
+  background: linear-gradient(transparent 65%, #CFE5FF 65%);
+  padding: 0 6px;
+}
+
+/* form */
+.forgot-form .form-group {
+  margin-bottom: 28px;
+}
+
+.form-label {
+  display: block;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #1a1a1a;
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #cbd7e7;
+  border-radius: 10px;
+  background: #f8fbff;
+  font-size: 16px;
+  transition: 0.25s ease;
+  font-family: inherit;
+}
+
+.form-input:focus {
+  border-color: #5d9ce6;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px #cfe5ff66;
+}
+
+.form-actions {
+  text-align: center;
+  margin-top: 35px;
+}
+
+.forgot-links {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 16px;
+}
+
+/* -------- Reset Password Page -------- */
+
+.reset-container {
+  max-width: 650px;
+  margin: 120px auto;
+  padding: 40px 50px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+  font-family: "Noto Serif JP";
+}
+
+.reset-title {
+  text-align: center;
+  font-size: 40px;
+  font-weight: 600;
+  margin-bottom: 45px;
+}
+
+.marker {
+  background: linear-gradient(transparent 65%, #CFE5FF 65%);
+  padding: 0 6px;
+}
+
+.reset-form .form-group {
+  margin-bottom: 28px;
+}
+
+.form-label {
+  display: block;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #1a1a1a;
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #cbd7e7;
+  border-radius: 10px;
+  background: #f8fbff;
+  font-size: 16px;
+  transition: 0.25s ease;
+  font-family: inherit;
+}
+
+.form-input:focus {
+  border-color: #5d9ce6;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px #cfe5ff66;
+}
+
+.password-note {
+  margin-top: 5px;
+  font-size: 14px;
+  color: #5d6b7a;
+}
+
+.form-actions {
+  text-align: center;
+  margin-top: 35px;
+}
+
+.reset-links {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 16px;
+}

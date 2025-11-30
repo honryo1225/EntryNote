@@ -1,60 +1,69 @@
-<h2>Edit <%= resource_name.to_s.humanize %></h2>
+<div class="edit-profile-container">
 
-<%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
-  <%= render "users/shared/error_messages", resource: resource %>
+  <h1 class="edit-title"><span class="marker">Edit Profile</span></h1>
 
-  <div class="field">
-    <%= f.label :name %><br />
-    <%= f.text_field :name, autofocus: true, autocomplete: "name" %>
-  </div>
+  <%= form_for(resource, as: resource_name, 
+               url: registration_path(resource_name),
+               html: { method: :put, class: "edit-profile-form" }) do |f| %>
 
-   <div class="field">
-        <%= f.label :image %>
-        <%= f.file_field :image %>
-   </div>
+    <%= render "users/shared/error_messages", resource: resource %>
 
-  <div class="field">
-    <%= f.label :profile %><br />
-    <%= f.text_area :profile, autofocus: true %>
-  </div>
+    <!-- 名前 -->
+    <div class="form-group">
+      <%= f.label :name, "名前", class: "form-label" %>
+      <%= f.text_field :name, class: "form-input", placeholder: "名前を入力" %>
+    </div>
 
+    <!-- 画像 -->
+    <div class="form-group">
+      <%= f.label :image, "プロフィール画像", class: "form-label" %>
+      <%= f.file_field :image, class: "form-file" %>
 
-  <div class="field">
-    <%= f.label :email %><br />
-    <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
-  </div>
+      <% if resource.image.attached? %>
+        <div class="current-image-wrapper">
+          <p class="current-image-text">現在の画像</p>
+          <%= image_tag resource.image, class: "current-image" %>
+        </div>
+      <% end %>
+    </div>
 
-  <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
-    <div>Currently waiting confirmation for: <%= resource.unconfirmed_email %></div>
-  <% end %>
-<br>
-  <div class="field">
-    <%= f.label :パスワード %>
-     <% if @minimum_password_length %>  
-      <em><%= @minimum_password_length %> 文字以上</em>
+    <!-- プロフィール文 -->
+    <div class="form-group">
+      <%= f.label :profile, "プロフィール", class: "form-label" %>
+      <%= f.text_area :profile, class: "form-textarea", placeholder: "自己紹介など…" %>
+    </div>
+
+    <!-- メール -->
+    <div class="form-group">
+      <%= f.label :email, "メールアドレス", class: "form-label" %>
+      <%= f.email_field :email, class: "form-input" %>
+    </div>
+
+    <!-- パスワード -->
+    <div class="form-group">
+      <%= f.label :password, "新しいパスワード（変更する場合のみ）", class: "form-label" %>
+      <%= f.password_field :password, class: "form-input", autocomplete: "new-password" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :password_confirmation, "パスワード再入力", class: "form-label" %>
+      <%= f.password_field :password_confirmation, class: "form-input" %>
+    </div>
+
+    <% if resource.encrypted_password.present? %>
+      <div class="form-group">
+        <%= f.label :current_password, "現在のパスワード（パスワード変更時のみ）", class: "form-label" %>
+        <%= f.password_field :current_password, class: "form-input" %>
+      </div>
     <% end %>
-    <br />
-    <%= f.password_field :password, autocomplete: "new-password" %>
-   
-  </div>
 
-  <div class="field">
-    <%= f.label :パスワード再入力 %><br />
-    <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
-  </div>
+    <!-- 更新ボタン -->
+    <div class="form-actions">
+      <%= button_tag type: 'submit', class: "btn-border" do %>
+        更新する
+      <% end %>
+    </div>
 
-  <div class="field">
-    <%= f.label :current_password %> <i>(現在のパスワードを入力してください)</i><br />
-    <%= f.password_field :current_password, autocomplete: "current-password" %>
-  </div>
+  <% end %>
 
-  <div class="actions">
-    <%= f.submit "Update" %>
-  </div>
-<% end %>
-
-<h3>Cancel my account</h3>
-
-<div>Unhappy? <%= button_to "Cancel my account", registration_path(resource_name), data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" }, method: :delete %></div>
-
-<%= link_to "Back", :back %>
+</div>

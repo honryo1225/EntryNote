@@ -1,29 +1,39 @@
-<%= form_for @tweet do |f| %>
-   <div class = "field" >
-  <%= f.label :企業名 %>
-  <%= f.text_field :kigyoumei, :size => 140 %> 
-  </div>
+<div class="edit-post-container">
+<span class="marker">Edit</span>
 
-  <div class = "field" >
-    <%= f.label :締切日 %>
-    <%= f.datetime_field :start_time, { discard: true} %>
+  <%= form_for @tweet, html: { class: "edit-post-form" } do |f| %>
+
+    <div class="form-group">
+      <%= f.label :企業名, class: "form-labell" %>
+      <%= f.text_field :kigyoumei, class: "form-input1", placeholder: "企業名を入力" %>
     </div>
 
-  <div class = "field" >
-    <%= f.label :マイページURL %>
-    <%= f.text_field :mypage_url, :size => 140 %>
-  </div>
+    <div class="form-group">
+      <span class="form-labell">業界</span>
+      <div class="checkbox-group">
+        <% Tag.all.each do |t| %>
+          <label class="checkbox-item">
+            <%= check_box_tag "tweet[tag_ids][]", t.id, @tweet.tags.include?(t), class: "checkbox-input" %>
+            <span><%= t.name %></span>
+          </label>
+        <% end %>
+      </div>
+    </div>
 
-<div class="field">
-    <%= f.label :tags, "あてはまるタグ" %><br>
-    <% Tag.all.each do |t| %>
-        <label>
-        <%= check_box_tag "tweet[tag_ids][]", t.id, @tweet.tags.include?(t) %>
-        <%= t.name %>
-        </label>
-    <% end %>
+    <div class="form-group">
+      <%= f.label :締切日, class: "form-labell" %>
+      <%= f.date_field :start_time, class: "form-input1" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :マイページURL, class: "form-labell" %>
+      <%= f.text_field :mypage_url, class: "form-input2", placeholder: "https://〜" %>
+    </div>
 
 
-  <%= f.submit "編集する" %>  
-  <%= link_to "一覧に戻る", tweets_path %>
+<div class="form-actions">
+  <%= button_tag type: 'submit', class: "btn-border" do %>
+    更新する
+  <% end %>
+</div>
 <% end %>

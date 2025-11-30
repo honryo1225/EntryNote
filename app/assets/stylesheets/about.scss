@@ -1,0 +1,157 @@
+.about-container {
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  font-family: "Noto Serif JP";
+  color: #1a1a1a;
+  position: relative;
+  transform: scale(0.8);
+}
+
+.s{
+    font-size: 27px;
+    margin-bottom: 120px;
+    text-align: center;
+    font-weight: 400;
+}
+
+/* About Entry Note の見出し */
+.about-subtitle {
+  font-size: 70px;
+  text-align: center;
+  line-height: 1.4;
+  letter-spacing: 2px;
+  margin-bottom: 80px;
+}
+
+.ab{
+    font-size: 30px;
+    font-weight: 200;
+}
+
+/* 説明文 */
+.about-text {
+  font-size: 23px;
+  line-height: 2.2;
+  text-align: center;
+  margin-bottom: 50px;
+  opacity: 0.9;
+  font-weight: 300;
+}
+
+/* 画像部分 */
+.about-image-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 0 auto;
+}
+.about-image {
+  width: 100%;
+  margin: 0 auto;
+  border-radius: 6px;
+  opacity: 0;
+  transform: translateY(30px);
+  
+  /* スクロール連動アニメーション */
+  animation: fadeUp linear;
+  animation-timeline: view();
+  animation-range: entry 4% cover 86%;
+
+}
+
+/* アニメーション内容 */
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* ---- 背景装飾 ---- */
+
+.circle {
+  position: absolute;
+  border: 2px solid #c8d9e8;
+  border-radius: 50%;
+  opacity: 0.6;
+}
+
+.circle-1 {
+  width: 120px;
+  height: 120px;
+  top: 60px;
+  left: -60px;
+}
+
+.circle-2 {
+  width: 80px;
+  height: 80px;
+  top: 260px;
+  left: -30px;
+}
+
+.circle-3 {
+  width: 120px;
+  height: 120px;
+  bottom: 80px;
+  right: -40px;
+}
+
+.circle-4 {
+  width: 80px;
+  height: 80px;
+  bottom: 20px;
+  left: 40px;
+}
+
+/* 三角形の装飾 */
+.triangle {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  opacity: 0.6;
+}
+
+.triangle-1 {
+  border-width: 0 50px 50px 0;
+  border-color: transparent #c8d9e8 transparent transparent;
+  top: 150px;
+  right: -10px;
+}
+
+.marker-text {
+  display: inline-block;
+  position: relative;
+  font-size: 27px;
+  font-weight: 400;
+  margin-top: 30px;
+}
+
+.marker-text::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0.1em;
+  width: 100%;
+  height: 0.4em;
+  background-color: #d6e7fb;
+  z-index: -1;
+}
+
+.center-text {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+
+.about-video {
+  width: 100%; /* 親要素の幅に合わせる */
+  max-width: 700px; /* 最大幅を600pxに制限 */
+  height: auto; /* 縦横比を維持 */
+  margin: 0 auto;
+  display: block;
+  border: 1px solid #ccc; /* 薄いグレーの枠線を追加 */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* やや柔らかい影を追加 */
+  background-color: #fff; /* 万が一のため背景も白に固定 */
+}

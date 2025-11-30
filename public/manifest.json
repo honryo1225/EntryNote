@@ -1,0 +1,8 @@
+{
+  "name": "EntryNote",
+  "short_name": "EntryNote",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#000000"
+}

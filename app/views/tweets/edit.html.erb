@@ -30,6 +30,11 @@
       <%= f.text_field :mypage_url, class: "form-input2", placeholder: "https://〜" %>
     </div>
 
+      <div class="form-group">
+      <%= f.label :image, class: "form-labell" %>
+      <%= f.file_field :image, class: "form-file1" %>
+    </div>
+
 
 <div class="form-actions">
   <%= button_tag type: 'submit', class: "btn-border" do %>
